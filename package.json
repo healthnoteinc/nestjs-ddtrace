@@ -4,7 +4,10 @@
   "description": "NestJS Datadog Trace Library",
   "repository": {
     "type": "git",
-    "url": "https://github.com/codebrick-corp/nestjs-ddtrace"
+    "url": "https://github.com/healthnoteinc/nestjs-ddtrace"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   },
   "keywords": [
     "nestjs",

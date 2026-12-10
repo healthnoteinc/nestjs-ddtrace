@@ -2,11 +2,23 @@
 
 ## Install
 
+The package is hosted on [GitHub Packages](https://github.com/healthnoteinc/nestjs-ddtrace/packages).
+Configure the scope and log in with your GitHub username and a personal access token (classic) with `read:packages`:
+
 ```sh
+npm config set @healthnoteinc:registry https://npm.pkg.github.com
+npm login --registry=https://npm.pkg.github.com --auth-type=legacy
 npm i @healthnoteinc/nestjs-ddtrace --save
 ```
 
 Requires Node.js 20 or later, NestJS 11, and `dd-trace` 5.
+
+## Publishing
+
+Publish a GitHub release with a version tag such as `v6.0.0`. The release workflow
+sets the package version from the tag, runs lint and tests, builds the package,
+and publishes it to `npm.pkg.github.com`. It uses the built-in `GITHUB_TOKEN`
+with `packages: write`; no custom Actions secrets are required.
 
 ## Setup
 
