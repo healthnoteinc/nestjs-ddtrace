@@ -1,6 +1,6 @@
 {
   "name": "@healthnoteinc/nestjs-ddtrace",
-  "version": "6.0.0",
+  "version": "7.0.0",
   "description": "NestJS Datadog Trace Library",
   "repository": {
     "type": "git",
