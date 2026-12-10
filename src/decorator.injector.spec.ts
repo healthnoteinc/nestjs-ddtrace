@@ -16,6 +16,65 @@ import { PatternHandler } from '@nestjs/microservices/enums/pattern-handler.enum
 import { NoSpan } from './no-span.decorator';
 
 describe('DecoratorInjector', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it.each(['resolve', 'reject'])(
+    'should finish a span once when a thenable settles with %s',
+    async (outcome) => {
+      let resolve: (value: number) => void;
+      let reject: (reason: Error) => void;
+      const promise = new Promise<number>((res, rej) => {
+        resolve = res;
+        reject = rej;
+      });
+      const thenable: PromiseLike<number> = {
+        then: promise.then.bind(promise),
+      };
+      const error = new Error('thenable failed');
+
+      @Injectable()
+      class HelloService {
+        @Span('hello')
+        hi() {
+          return thenable;
+        }
+      }
+
+      const module = await Test.createTestingModule({
+        imports: [DatadogTraceModule.forRoot()],
+        providers: [HelloService],
+      }).compile();
+      const mockSpan = {
+        finish: jest.fn(),
+        setTag: jest.fn(),
+      } as unknown as TraceSpan;
+      jest.spyOn(tracer, 'startSpan').mockReturnValue(mockSpan);
+      jest.spyOn(tracer, 'scope').mockReturnValue({
+        active: () => null,
+        activate: (_span, fn) => fn(),
+      } as Scope);
+
+      try {
+        const result = module.get(HelloService).hi();
+        expect(mockSpan.finish).not.toHaveBeenCalled();
+        if (outcome === 'resolve') {
+          resolve(42);
+          await expect(result).resolves.toBe(42);
+          expect(mockSpan.setTag).not.toHaveBeenCalled();
+        } else {
+          reject(error);
+          await expect(result).rejects.toBe(error);
+          expect(mockSpan.setTag).toHaveBeenCalledWith('error', error);
+        }
+        expect(mockSpan.finish).toHaveBeenCalledTimes(1);
+      } finally {
+        await module.close();
+      }
+    },
+  );
+
   it('should work with sync function', async () => {
     // given
     @Injectable()
@@ -717,8 +776,11 @@ describe('DecoratorInjector', () => {
   });
 
   it('should be usable with other annotations', async () => {
-    // eslint-disable-next-line prettier/prettier
-    const pipe = new (function transform() { })();
+    const pipe = {
+      transform(value: unknown) {
+        return value;
+      },
+    };
 
     // given
     @Controller()

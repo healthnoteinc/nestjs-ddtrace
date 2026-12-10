@@ -12,7 +12,7 @@ export interface InjectorOptions {
    */
   excludeControllers?: string[];
   /**
-   * list of provider names to exclude when controllers option is true.
+   * list of provider names to exclude when providers option is true.
    */
   excludeProviders?: string[];
 }

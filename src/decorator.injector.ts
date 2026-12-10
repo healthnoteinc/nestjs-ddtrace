@@ -8,15 +8,14 @@ import {
 } from '@nestjs/common/interfaces';
 import tracer, { Span } from 'dd-trace';
 import { Injector } from './injector.interface';
-import { InjectorOptions } from 'src/injector-options.interface';
+import { InjectorOptions } from './injector-options.interface';
 
 @Injectable()
 export class DecoratorInjector implements Injector {
   private readonly metadataScanner: MetadataScanner = new MetadataScanner();
   private readonly logger = new Logger();
 
-  // eslint-disable-next-line prettier/prettier
-  constructor(private readonly modulesContainer: ModulesContainer) { }
+  constructor(private readonly modulesContainer: ModulesContainer) {}
 
   public inject(options: InjectorOptions) {
     this.injectProviders(options.providers, new Set(options.excludeProviders));
@@ -180,29 +179,24 @@ export class DecoratorInjector implements Injector {
         const span = tracer.startSpan(spanName, { childOf: activeSpan });
 
         return tracer.scope().activate(span, () => {
-          if (prototype.constructor.name === 'AsyncFunction') {
-            return prototype
-              .apply(this, args)
-              .catch((error) => {
-                DecoratorInjector.recordException(error, span);
-              })
-              .finally(() => span.finish());
-          } else {
-            try {
-              const result = prototype.apply(this, args);
-              // This handles the case where a function isn't async but returns a Promise
-              if (result && typeof result.then === 'function') {
-                return result
-                  .catch((error) => {
-                    DecoratorInjector.recordException(error, span);
-                  })
-                  .finally(() => span.finish());
-              }
+          let isAsync = false;
+          try {
+            const result = prototype.apply(this, args);
+            if (result && typeof result.then === 'function') {
+              const promise = Promise.resolve(result);
+              isAsync = true;
+              return promise
+                .catch((error) => {
+                  DecoratorInjector.recordException(error, span);
+                })
+                .finally(() => span.finish());
+            }
 
-              span.finish();
-              return result;
-            } catch (error) {
-              DecoratorInjector.recordException(error, span);
+            return result;
+          } catch (error) {
+            DecoratorInjector.recordException(error, span);
+          } finally {
+            if (!isAsync) {
               span.finish();
             }
           }
