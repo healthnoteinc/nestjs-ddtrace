@@ -1,5 +1,5 @@
 {
-  "name": "@healthnoteinc/nestjs-ddtrace",
+  "name": "@healthnote/nestjs-ddtrace",
   "version": "7.0.0",
   "description": "NestJS Datadog Trace Library",
   "repository": {
@@ -7,7 +7,8 @@
     "url": "https://github.com/healthnoteinc/nestjs-ddtrace"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   },
   "keywords": [
     "nestjs",

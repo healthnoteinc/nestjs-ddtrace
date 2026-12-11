@@ -2,23 +2,13 @@
 
 ## Install
 
-The package is hosted on [GitHub Packages](https://github.com/healthnoteinc/nestjs-ddtrace/packages).
-Configure the scope and log in with your GitHub username and a personal access token (classic) with `read:packages`:
+The package is published publicly on [npm](https://www.npmjs.com/package/@healthnote/nestjs-ddtrace).
 
 ```sh
-npm config set @healthnoteinc:registry https://npm.pkg.github.com
-npm login --registry=https://npm.pkg.github.com --auth-type=legacy
-npm i @healthnoteinc/nestjs-ddtrace --save
+npm i @healthnote/nestjs-ddtrace --save
 ```
 
 Requires Node.js 20 or later, NestJS 11, and `dd-trace` 5.
-
-## Publishing
-
-Publish a GitHub release with a version tag such as `v6.0.0`. The release workflow
-sets the package version from the tag, runs lint and tests, builds the package,
-and publishes it to `npm.pkg.github.com`. It uses the built-in `GITHUB_TOKEN`
-with `packages: write`; no custom Actions secrets are required.
 
 ## Setup
 
@@ -63,7 +53,7 @@ with `packages: write`; no custom Actions secrets are required.
     ```ts
     import { Module } from '@nestjs/common';
     import { LoggerModule } from 'nestjs-pino';
-    import { DatadogTraceModule } from '@healthnoteinc/nestjs-ddtrace';
+    import { DatadogTraceModule } from '@healthnote/nestjs-ddtrace';
 
     @Module({
       imports: [LoggerModule.forRoot({
@@ -80,7 +70,7 @@ with `packages: write`; no custom Actions secrets are required.
 If you need, you can define a custom Tracing Span for a method or class. It works async or sync. Span takes its name from the parameter; but by default, it is the same as the method's name.
 
 ```ts
-import { DatadogTraceModule } from '@healthnoteinc/nestjs-ddtrace';
+import { DatadogTraceModule } from '@healthnote/nestjs-ddtrace';
 
 @Module({
   imports: [DatadogTraceModule.forRoot()],
@@ -94,7 +84,7 @@ export class AppModule {}
 In case you need to access native span methods for special logics in the method block:
 
 ```ts
-import { Span, TraceService } from '@healthnoteinc/nestjs-ddtrace';
+import { Span, TraceService } from '@healthnote/nestjs-ddtrace';
 
 @Injectable()
 export class BookService {
@@ -125,7 +115,7 @@ export class BookService {
 ```
 
 ```ts
-import { Span } from '@healthnoteinc/nestjs-ddtrace';
+import { Span } from '@healthnote/nestjs-ddtrace';
 
 @Injectable()
 @Span()
@@ -151,7 +141,7 @@ If you need to explicitly exclude a method or class from having a custom tracing
 you can explicitly exclude it.
 
 ```ts
-import { NoSpan, Span } from '@healthnoteinc/nestjs-ddtrace';
+import { NoSpan, Span } from '@healthnote/nestjs-ddtrace';
 
 @Injectable()
 @Span()
@@ -178,7 +168,7 @@ Custom tracing spans can be enabled for all controllers
 and providers using the `controllers` and `providers` options.
 
 ```ts
-import { DatadogTraceModule } from '@healthnoteinc/nestjs-ddtrace';
+import { DatadogTraceModule } from '@healthnote/nestjs-ddtrace';
 
 @Module({
   imports: [DatadogTraceModule.forRoot({
@@ -199,7 +189,7 @@ This may be useful for:
 - excluding controllers and providers you do not own so using the `@NoSpan` decorator is not an option.
 
 ```ts
-import { DatadogTraceModule } from '@healthnoteinc/nestjs-ddtrace';
+import { DatadogTraceModule } from '@healthnote/nestjs-ddtrace';
 
 @Module({
   imports: [DatadogTraceModule.forRoot({
@@ -214,7 +204,7 @@ export class AppModule {}
 
 ## Async loading of options
 ```ts
-import { DatadogTraceModule } from '@healthnoteinc/nestjs-ddtrace';
+import { DatadogTraceModule } from '@healthnote/nestjs-ddtrace';
 
 @Module({
   imports: [
