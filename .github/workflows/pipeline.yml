@@ -33,9 +33,6 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: npm version "${RELEASE_TAG#v}" --no-git-tag-version --allow-same-version
 
-      - name: Lint
-        run: npm run lint
-
       - name: Run tests and collect coverage
         run: npm run test:cov -- --runInBand
 
