@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { InstanceWrapper } from '@nestjs/core/injector/instance-wrapper';
 import { Constants } from './constants';
 import { MetadataScanner, ModulesContainer } from '@nestjs/core';
@@ -14,7 +14,7 @@ import { InjectorOptions } from './injector-options.interface';
 export class DecoratorInjector implements Injector {
   private readonly metadataScanner: MetadataScanner = new MetadataScanner();
 
-  constructor(private readonly modulesContainer: ModulesContainer) { }
+  constructor(private readonly modulesContainer: ModulesContainer) {}
 
   public inject(options: InjectorOptions) {
     this.injectProviders(options.providers, new Set(options.excludeProviders));
