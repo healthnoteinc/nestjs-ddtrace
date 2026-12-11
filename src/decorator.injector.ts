@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { InstanceWrapper } from '@nestjs/core/injector/instance-wrapper';
 import { Constants } from './constants';
 import { MetadataScanner, ModulesContainer } from '@nestjs/core';
@@ -13,7 +13,6 @@ import { InjectorOptions } from 'src/injector-options.interface';
 @Injectable()
 export class DecoratorInjector implements Injector {
   private readonly metadataScanner: MetadataScanner = new MetadataScanner();
-  private readonly logger = new Logger();
 
   // eslint-disable-next-line prettier/prettier
   constructor(private readonly modulesContainer: ModulesContainer) { }
@@ -107,11 +106,6 @@ export class DecoratorInjector implements Injector {
           const spanName =
             this.getSpanName(method) || `${provider.name}.${methodName}`;
           provider.metatype.prototype[methodName] = this.wrap(method, spanName);
-
-          this.logger.log(
-            `Mapped ${provider.name}.${methodName}`,
-            this.constructor.name,
-          );
         }
       }
     }
@@ -155,11 +149,6 @@ export class DecoratorInjector implements Injector {
           controller.metatype.prototype[methodName] = this.wrap(
             method,
             spanName,
-          );
-
-          this.logger.log(
-            `Mapped ${controller.name}.${methodName}`,
-            this.constructor.name,
           );
         }
       }
