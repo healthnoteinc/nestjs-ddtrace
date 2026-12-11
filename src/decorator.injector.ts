@@ -202,8 +202,11 @@ export class DecoratorInjector implements Injector {
               span.finish();
               return result;
             } catch (error) {
-              DecoratorInjector.recordException(error, span);
-              span.finish();
+              try {
+                DecoratorInjector.recordException(error, span);
+              } finally {
+                span.finish();
+              }
             }
           }
         });
