@@ -13,9 +13,8 @@ import { InjectorOptions } from './injector-options.interface';
 @Injectable()
 export class DecoratorInjector implements Injector {
   private readonly metadataScanner: MetadataScanner = new MetadataScanner();
-  private readonly logger = new Logger();
 
-  constructor(private readonly modulesContainer: ModulesContainer) {}
+  constructor(private readonly modulesContainer: ModulesContainer) { }
 
   public inject(options: InjectorOptions) {
     this.injectProviders(options.providers, new Set(options.excludeProviders));
@@ -106,11 +105,6 @@ export class DecoratorInjector implements Injector {
           const spanName =
             this.getSpanName(method) || `${provider.name}.${methodName}`;
           provider.metatype.prototype[methodName] = this.wrap(method, spanName);
-
-          this.logger.log(
-            `Mapped ${provider.name}.${methodName}`,
-            this.constructor.name,
-          );
         }
       }
     }
@@ -154,11 +148,6 @@ export class DecoratorInjector implements Injector {
           controller.metatype.prototype[methodName] = this.wrap(
             method,
             spanName,
-          );
-
-          this.logger.log(
-            `Mapped ${controller.name}.${methodName}`,
-            this.constructor.name,
           );
         }
       }
