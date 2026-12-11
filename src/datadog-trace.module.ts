@@ -1,27 +1,18 @@
-import {
-  DynamicModule,
-  Module,
-  type ModuleMetadata,
-  type FactoryProvider,
-} from '@nestjs/common';
+import { DynamicModule, Module, type ModuleMetadata } from '@nestjs/common';
+import { FactoryProvider } from '@nestjs/common/interfaces/modules/provider.interface';
 import { TraceService } from './trace.service';
 import { DecoratorInjector } from './decorator.injector';
-import { Injector } from './injector.interface';
+import { Injector } from 'src/injector.interface';
 import { Constants } from './constants';
 import { DatadogTraceModuleOptions } from './datadog-trace-module-options.interface';
 
-export interface DatadogTraceAsyncModuleOptions extends Pick<
-  ModuleMetadata,
-  'imports'
-> {
-  useFactory: (
-    ...args: any[]
-  ) => Promise<DatadogTraceModuleOptions> | DatadogTraceModuleOptions;
-  inject?: FactoryProvider['inject'];
+interface DatadogTraceAsyncModuleOptions extends Pick<ModuleMetadata, 'imports'> {
+  useFactory: (...args: any[]) => Promise<DatadogTraceModuleOptions> | DatadogTraceModuleOptions;
+  inject: any[];
 }
 const DATADOG_TRACE_MODULE_PARAMS = Symbol('DATADOG_TRACE_MODULE_PARAMS');
 
-@Module({})
+
 export class DatadogTraceModule {
   static forRoot(options: DatadogTraceModuleOptions = {}): DynamicModule {
     return {
@@ -38,7 +29,7 @@ export class DatadogTraceModule {
             }
           },
           inject: [DecoratorInjector],
-        },
+        }
       ],
       exports: [TraceService],
     };
@@ -60,15 +51,12 @@ export class DatadogTraceModule {
         {
           provide: Constants.TRACE_INJECTORS,
           inject: [DATADOG_TRACE_MODULE_PARAMS, DecoratorInjector],
-          useFactory: async (
-            moduleOptions: DatadogTraceModuleOptions,
-            ...injectors: Injector[]
-          ) => {
+          useFactory: async (moduleOptions: DatadogTraceModuleOptions, ...injectors: Injector[]) => {
             for await (const injector of injectors) {
               if (injector.inject) await injector.inject(moduleOptions);
             }
           },
-        },
+        }
       ],
       exports: [TraceService],
     };

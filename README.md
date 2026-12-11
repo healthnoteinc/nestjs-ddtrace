@@ -8,8 +8,6 @@ The package is published publicly on [npm](https://www.npmjs.com/package/@health
 npm i @healthnote/nestjs-ddtrace --save
 ```
 
-Requires Node.js 20 or later, NestJS 11, and `dd-trace` 5.
-
 ## Setup
 
 1. Create tracing file (tracing.ts):
@@ -41,14 +39,14 @@ Requires Node.js 20 or later, NestJS 11, and `dd-trace` 5.
 
       const logger = new Logger('main');
       const port = process.env.PORT || 3000;
-      await app.listen(port).then(() => {
+      await app.listen(3000).then(() => {
         logger.log(`Listening on port: ${port}`);
       });
     }
     bootstrap();
     ```
 
-3. Add *LoggerModule* and *DatadogTraceModule* to *AppModule*:
+3. Add *LoggerModule* and *DatadogModule* to *AppModule*:
 
     ```ts
     import { Module } from '@nestjs/common';
@@ -210,7 +208,7 @@ import { DatadogTraceModule } from '@healthnote/nestjs-ddtrace';
   imports: [
     DatadogTraceModule.forRootAsync({
       imports: [CustomModule],
-      inject: [CustomService],
+      injects: [CustonService],
       useFactory: async (customService: CustomService) => {
         return await customService.getOptions();
       }
