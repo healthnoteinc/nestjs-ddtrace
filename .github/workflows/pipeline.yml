@@ -1,8 +1,8 @@
 name: Publish to npm
 
 on:
-  release:
-    types: [published]
+  push:
+    tags: "**"
 
 permissions:
   contents: read
@@ -30,7 +30,7 @@ jobs:
 
       - name: Update package version
         env:
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_TAG: ${{ github.ref_name }}
         run: npm version "${RELEASE_TAG#v}" --no-git-tag-version --allow-same-version
 
       - name: Lint
