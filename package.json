@@ -4,7 +4,7 @@
   "description": "NestJS Datadog Trace Library",
   "repository": {
     "type": "git",
-    "url": "https://github.com/codebrick-corp/nestjs-ddtrace"
+    "url": "https://github.com/healthnoteinc/nestjs-ddtrace"
   },
   "keywords": [
     "nestjs",
@@ -16,6 +16,9 @@
   "main": "lib/index.js",
   "author": "wonshikkim.kr@gmail.com",
   "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
   "license": "MIT",
   "scripts": {
     "prepare": "npm run build",

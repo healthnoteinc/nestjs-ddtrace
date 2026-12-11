@@ -3,7 +3,7 @@
 ## Install
 
 ```sh
-npm i nestjs-ddtrace --save
+npm i @healthnote/nestjs-ddtrace --save
 ```
 
 ## Setup
@@ -49,7 +49,7 @@ npm i nestjs-ddtrace --save
     ```ts
     import { Module } from '@nestjs/common';
     import { LoggerModule } from 'nestjs-pino';
-    import { DatadogTraceModule } from 'nestjs-ddtrace';
+    import { DatadogTraceModule } from '@healthnote/nestjs-ddtrace';
 
     @Module({
       imports: [LoggerModule.forRoot({
@@ -66,7 +66,7 @@ npm i nestjs-ddtrace --save
 If you need, you can define a custom Tracing Span for a method or class. It works async or sync. Span takes its name from the parameter; but by default, it is the same as the method's name.
 
 ```ts
-import { DatadogTraceModule } from 'nestjs-ddtrace';
+import { DatadogTraceModule } from '@healthnote/nestjs-ddtrace';
 
 @Module({
   imports: [DatadogTraceModule.forRoot()],
@@ -80,7 +80,7 @@ export class AppModule {}
 In case you need to access native span methods for special logics in the method block:
 
 ```ts
-import { Span, TraceService } from 'nestjs-ddtrace';
+import { Span, TraceService } from '@healthnote/nestjs-ddtrace';
 
 @Injectable()
 export class BookService {
@@ -111,7 +111,7 @@ export class BookService {
 ```
 
 ```ts
-import { Span } from 'nestjs-ddtrace';
+import { Span } from '@healthnote/nestjs-ddtrace';
 
 @Injectable()
 @Span()
@@ -137,7 +137,7 @@ If you need to explicitly exclude a method or class from having a custom tracing
 you can explicitly exclude it.
 
 ```ts
-import { NoSpan, Span } from 'nestjs-ddtrace';
+import { NoSpan, Span } from '@healthnote/nestjs-ddtrace';
 
 @Injectable()
 @Span()
@@ -164,7 +164,7 @@ Custom tracing spans can be enabled for all controllers
 and providers using the `controllers` and `providers` options.
 
 ```ts
-import { DatadogTraceModule } from 'nestjs-ddtrace';
+import { DatadogTraceModule } from '@healthnote/nestjs-ddtrace';
 
 @Module({
   imports: [DatadogTraceModule.forRoot({
@@ -185,7 +185,7 @@ This may be useful for:
 - excluding controllers and providers you do not own so using the `@NoSpan` decorator is not an option.
 
 ```ts
-import { DatadogTraceModule } from 'nestjs-ddtrace';
+import { DatadogTraceModule } from '@healthnote/nestjs-ddtrace';
 
 @Module({
   imports: [DatadogTraceModule.forRoot({
@@ -200,7 +200,7 @@ export class AppModule {}
 
 ## Async loading of options
 ```ts
-import { DatadogTraceModule } from 'nestjs-ddtrace';
+import { DatadogTraceModule } from '@healthnote/nestjs-ddtrace';
 
 @Module({
   imports: [
